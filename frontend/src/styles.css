@@ -199,4 +199,7 @@ select, input {
 .slot-lamp.bad i { background: var(--coral); box-shadow: 0 0 8px rgba(255, 107, 90, 0.55); }
 .slot-lamp.run i { background: var(--cyan); box-shadow: 0 0 8px rgba(47, 224, 196, 0.55); }
 
+.dim { font-size: 0.72rem; margin-top: 0.15rem; }
+.row-diverge { background: rgba(255, 107, 90, 0.12); outline: 1px solid rgba(255, 107, 90, 0.45); }
+
 .stack { display: grid; gap: 1rem; }

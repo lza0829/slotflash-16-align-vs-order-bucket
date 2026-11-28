@@ -78,12 +78,28 @@ export default function Orders() {
                 <td>{r.board_name}</td>
                 <td>{r.target_slot}</td>
                 <td>{r.firmware_version}</td>
-                <td>{r.status}</td>
+                <td>
+                  <span
+                    className="mono"
+                    style={{ color: r.status === "已失败" ? "var(--coral)" : undefined }}
+                  >
+                    {r.status}
+                    {r.version ? ` · v${r.version}` : ""}
+                  </span>
+                </td>
                 <td>
                   {r.status === "写闪中" && (
-                    <button className="btn" onClick={() => api.closeOrder(r.id).then(load)}>
-                      收口
-                    </button>
+                    <span className="row" style={{ margin: 0 }}>
+                      <button className="btn" onClick={() => api.closeOrder(r.id, "成功").then(load)}>
+                        收口成功
+                      </button>
+                      <button
+                        className="btn danger"
+                        onClick={() => api.closeOrder(r.id, "失败").then(load)}
+                      >
+                        收口失败
+                      </button>
+                    </span>
                   )}
                 </td>
               </tr>

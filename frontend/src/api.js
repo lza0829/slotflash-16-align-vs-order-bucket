@@ -14,14 +14,16 @@ export const api = {
   slots: () => j("/api/闪槽"),
   orders: () => j("/api/写闪单"),
   createOrder: (body) => j("/api/写闪单", { method: "POST", body: JSON.stringify(body) }),
-  closeOrder: (id) => j(`/api/写闪单/${id}/收口`, { method: "POST" }),
+  closeOrder: (id, outcome = "成功") =>
+    j(`/api/写闪单/${id}/收口`, { method: "POST", body: JSON.stringify({ outcome }) }),
   boot: () => j("/api/启动链"),
   switchSlot: (body) => j("/api/启动链/切槽", { method: "POST", body: JSON.stringify(body) }),
   setBootColor: (boardId, body) =>
     j(`/api/启动链/${boardId}/探针色`, { method: "POST", body: JSON.stringify(body) }),
   policy: () => j("/api/回退拨"),
   setPolicy: (body) => j("/api/回退拨", { method: "POST", body: JSON.stringify(body) }),
-  align: () => j("/api/校验"),
+  align: (听 = "页") => j(`/api/校验?听=${encodeURIComponent(听)}`),
+  refreshNear: () => j("/api/校验/刷近单投影", { method: "POST" }),
   settings: () => j("/api/板规"),
   events: () => j("/api/事件"),
 };

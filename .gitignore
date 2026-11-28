@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Node / 前端
+node_modules/
+dist/
+
+# 本地数据与 SQLite 产物
+data/
+*.db
+*.db-wal
+*.db-shm
